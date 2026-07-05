@@ -1,0 +1,29 @@
+# Compiled class files
+*.class
+
+# Serialized data files
+*.ser
+
+# Build output directories
+out/
+bin/
+build/
+target/
+
+# IDE files
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+*.launch
+
+# VS Code
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
