@@ -1,16 +1,33 @@
 Hotel Management System
 
-A Java console application for managing hotel operations — room bookings, guest check-in/check-out, food ordering, billing, and housekeeping — built as a demonstration of core Object-Oriented Programming principles.
+<img width="940" height="678" alt="image" src="https://github.com/user-attachments/assets/68c94ddd-abf9-4aa2-bb0b-bc0fab858bc1" />
 
-## Features
-- **Room Management** – Track room availability, type (Single/Deluxe/Suite), and status (Available, Occupied, Housekeeping, Under Maintenance)
-- **Booking System** – Handle online and walk-in bookings with dynamic pricing (weekend & seasonal rates)
-- **Billing & Charges** – Polymorphic charge types (Food, Laundry, Room Service) computed via a shared `Priceable` interface
-- **Restaurant Ordering** – Room service and dine-in food orders with itemized menus and order status tracking
-- **Data Persistence** – Save/load hotel state using Java Serialization
-- **Analytics-ready** – Generic `Pair` and `DataStore<T>` classes for flexible, type-safe data handling
+A JavaFX desktop application for managing hotel operations — room bookings, guest check-in/check-out, food ordering, billing, and reporting — built as a demonstration of core Object-Oriented Programming and Java platform concepts.
 
-## Concepts Demonstrated
+Overview
+
+The app opens as a tabbed desktop UI with five main sections:
+
+| Tab | What it does |
+|---|---|
+| Rooms | Add rooms, update status (Available / Housekeeping / Under Maintenance), view per-room housekeeping logs |
+| Booking | Book rooms for online/walk-in guests, with date-overlap validation and advance booking support |
+| Checkout | Check out guests, calculate final bill (room charges + extras + food), select payment method |
+| Food | Browse the restaurant menu by category, place room service / dine-in orders, track order status |
+| Reports | View occupancy rate, total revenue, most-booked room type, and revenue breakdown by room type |
+
+All data is auto-saved to disk every 60 seconds via a background thread, and reloaded automatically on the next launch — so nothing is lost between sessions.
+
+Features
+- Room Management – Track availability, type (Single / Deluxe / Suite), and status, with a per-room housekeeping note log
+- Booking Engine – Validates guest details, phone format, and date conflicts before confirming a booking; supports future advance bookings
+- Billing – Polymorphic charge types (Food, Laundry, Room Service) computed through a shared `Priceable` interface
+- Restaurant Ordering – Category-based menu, per-order item tracking via `HashMap`, order status lifecycle (Pending → Preparing → Delivered)
+- Reports & Analytics – Occupancy rate, total revenue, most-booked room type, and revenue-by-type breakdowns
+- Persistence – Full application state (rooms, bookings, orders, menu) saved/loaded via Java Serialization
+- Concurrency – Background auto-save thread with synchronized methods to keep room/booking operations thread-safe
+
+Concepts Demonstrated
 
 | Concept | Where |
 |---|---|
@@ -19,18 +36,20 @@ A Java console application for managing hotel operations — room bookings, gues
 | Interfaces | `Priceable` |
 | Enums with constructors/methods | `RoomType`, `RoomStatus`, `PaymentMethod` |
 | Generics (bounded types, generic classes) | `DataStore<T>`, `Pair<K,V>` |
-| Collections (ArrayList, HashMap, Iterator) | `Room`, `FoodOrder`, `DataStore` |
+| Collections (ArrayList, HashMap, Iterator, Collections.sort) | `Room`, `FoodOrder`, `HotelService` |
+| Multithreading & Synchronization | Background auto-save thread, `synchronized` methods in `HotelService` |
 | Serialization | `Room`, `Booking`, `FoodOrder`, `MenuItem` |
+| JavaFX UI (Controls, Layouts, Event Handling, TableView binding) | `Main` |
 
-## Project Structure
+Project Structure
 
 ```
 hotel-management-system/
 ├── src/
 │   └── com/
 │       └── hotel/
-│           ├── Main.java
-│           ├── HotelService.java
+│           ├── Main.java              (JavaFX UI entry point)
+│           ├── HotelService.java       (business logic layer)
 │           ├── Room.java
 │           ├── RoomStatus.java
 │           ├── RoomType.java
@@ -47,23 +66,7 @@ hotel-management-system/
 └── README.md
 ```
 
-## Getting Started
 
-Compile the project:
-```bash
-javac -d out src/com/hotel/*.java
-```
-
-Run it:
-```bash
-java -cp out com.hotel.Main
-```
-
-## Tech Stack
-- Java (core, no external dependencies)
-- Standard collections framework (`ArrayList`, `HashMap`)
-- `java.time` for date handling
-- Java Serialization for persistence
 
 Output:
 Admin
